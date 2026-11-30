@@ -6,7 +6,7 @@
 
 import 'package:data_table_2/data_table_2.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/gestures.dart' show DragStartBehavior;
@@ -352,7 +352,7 @@ void main() {
     await tester.pump();
     expect(find.text('Rows per page:'), findsOneWidget);
     expect(tester.getTopLeft(find.text('Rows per page:')).dx,
-        18.0); // 14 padding in the footer row, 4 padding from the card
+        closeTo(18.0, 1.0)); // 14 padding in the footer row, 4 padding from the card
   });
   testWidgets('PaginatedDataTable2 custom row height',
       (WidgetTester tester) async {

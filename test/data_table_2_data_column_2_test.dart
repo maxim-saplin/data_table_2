@@ -11,7 +11,7 @@ import 'dart:math' as math;
 
 import 'package:data_table_2/data_table_2.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vector_math/vector_math_64.dart' show Matrix3;
 import 'test_utils.dart';
@@ -1308,7 +1308,7 @@ void main() {
             DataColumn2(
               label: const Center(child: Text('Name')),
               tooltip: 'Name',
-              onSort: sortEnabled ? (_, __) {} : null,
+              onSort: sortEnabled ? (_, _) {} : null,
             ),
           ],
           rows: const <DataRow2>[
@@ -1393,7 +1393,7 @@ void main() {
             DataColumn2(
               label: const Center(child: Text('column2')),
               tooltip: 'Column2',
-              onSort: (_, __) {},
+              onSort: (_, _) {},
             ),
           ],
           rows: const <DataRow2>[

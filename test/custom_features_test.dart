@@ -4,7 +4,7 @@
 library;
 
 import 'package:data_table_2/data_table_2.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 // import 'mock_canvas.dart';
 import 'test_utils.dart';
@@ -1967,6 +1967,33 @@ void main() {
             Colors.yellow);
     expect(d.length, kDesserts.length);
     expect((d.first.widget as Theme).child.runtimeType, Checkbox);
+  });
+
+  testWidgets('DataTableThemeData cursor themes are applied',
+      (WidgetTester tester) async {
+    await wrapWidgetSetSurf(
+      tester,
+      Theme(
+        data: ThemeData(
+          dataTableTheme: const DataTableThemeData(
+            headingCellCursor: WidgetStatePropertyAll(SystemMouseCursors.grab),
+            dataRowCursor: WidgetStatePropertyAll(SystemMouseCursors.move),
+          ),
+        ),
+        child: buildTable(),
+      ),
+      const Size(800, 400),
+    );
+    await tester.pumpAndSettle();
+
+    final sortableHeaderInkWell = tester
+        .widgetList<InkWell>(find.byType(InkWell))
+        .firstWhere((inkWell) => inkWell.onTap != null);
+    expect(sortableHeaderInkWell.mouseCursor, SystemMouseCursors.grab);
+
+    final rowInkWell =
+        tester.widget<TableRowInkWell>(find.byType(TableRowInkWell).first);
+    expect(rowInkWell.mouseCursor, SystemMouseCursors.move);
   });
 
   testWidgets('DataTable2 heading checkbox', (WidgetTester tester) async {

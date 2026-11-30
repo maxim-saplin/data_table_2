@@ -1,3 +1,17 @@
+## 3.0.0
+- **Breaking:** Migrated from `package:flutter/material.dart` to standalone `material_ui` package (Flutter 3.47+ Material decoupling)
+- Added `material_ui: ^1.0.0` dependency; consumers must add `material_ui` and update Material imports
+- **Breaking:** Consumers using localized Material widgets must set `localizationsDelegates: GlobalMaterialLocalizations.delegates` from `material_ui` and remove/replace `GlobalMaterialLocalizations.delegate` from `flutter_localizations`
+- Public types (`DataColumn2`, `DataRow2`, `DataTable2`, etc.) now extend Material classes from `material_ui`
+- Example app: migrated localization delegates to `GlobalMaterialLocalizations.delegates` from `material_ui`
+
+## 2.8.0
+- Minimum Flutter SDK raised to 3.47.0 (Dart 3.13+)
+- Updated dependencies (`async`, `intl`, `flutter_lints`, `vector_math`)
+- Flutter 3.47 test alignment (golden images, paginator footer position tolerance)
+- `DataColumn2` and `DataRow2` forward `mouseCursor` and `onHover` from Material `DataColumn`/`DataRow`
+- `DataTableThemeData.headingCellCursor` and `dataRowCursor` are now honored (#356)
+
 ## 2.7.2
 - fix: Removed latency issue with DataCell InkWell #378
 
