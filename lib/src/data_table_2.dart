@@ -653,8 +653,8 @@ class DataTable2 extends DataTable {
 
   @override
   Widget build(BuildContext context) {
-    var sw = Stopwatch();
-    sw.start();
+    // Only measure build time when the result is going to be logged.
+    final sw = dataTableShowLogs && kDebugMode ? (Stopwatch()..start()) : null;
     // assert(!_debugInteractive || debugCheckHasMaterial(context));
     assert(debugCheckHasMaterial(context));
 
@@ -1229,9 +1229,8 @@ class DataTable2 extends DataTable {
           });
     });
 
-    sw.stop();
-
-    if (dataTableShowLogs && kDebugMode) {
+    if (sw != null) {
+      sw.stop();
       debugPrint('DataTable2 built: ${sw.elapsedMilliseconds}ms');
     }
 
