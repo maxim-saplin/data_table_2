@@ -10,6 +10,7 @@ library;
 import 'dart:math' as math;
 
 import 'package:data_table_2/data_table_2.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -2409,5 +2410,51 @@ void main() {
 
     headerCenter = tester.getCenter(find.text('Header'));
     expect(headerCenter.dx > 390, true);
+  });
+
+  group('build time logging', () {
+    Widget buildTable() {
+      return MaterialApp(
+        home: Material(
+          child: DataTable2(
+            columns: const <DataColumn>[DataColumn(label: Text('Name'))],
+            rows: const <DataRow>[
+              DataRow(cells: <DataCell>[DataCell(Text('Row'))]),
+            ],
+          ),
+        ),
+      );
+    }
+
+    // Pumps the table and returns the build time messages it printed.
+    // debugPrint must be restored inside the test body, before Flutter
+    // checks that no foundation debug variable was left changed.
+    Future<List<String?>> pumpAndCaptureLogs(
+        WidgetTester tester, bool showLogs) async {
+      final bool originalShowLogs = dataTableShowLogs;
+      final DebugPrintCallback originalDebugPrint = debugPrint;
+      final List<String?> printed = <String?>[];
+      dataTableShowLogs = showLogs;
+      debugPrint = (String? message, {int? wrapWidth}) => printed.add(message);
+      try {
+        await tester.pumpWidget(buildTable());
+      } finally {
+        debugPrint = originalDebugPrint;
+        dataTableShowLogs = originalShowLogs;
+      }
+      return printed
+          .where((String? m) => m?.startsWith('DataTable2 built') ?? false)
+          .toList();
+    }
+
+    testWidgets('does not log when dataTableShowLogs is false',
+        (WidgetTester tester) async {
+      expect(await pumpAndCaptureLogs(tester, false), isEmpty);
+    });
+
+    testWidgets('logs build time when dataTableShowLogs is true',
+        (WidgetTester tester) async {
+      expect(await pumpAndCaptureLogs(tester, true), isNotEmpty);
+    });
   });
 }
